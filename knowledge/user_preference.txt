@@ -1,0 +1,8 @@
+Professional Engineering Standards:
+1. Always use FastAPI for backend APIs.
+2. Frontend should be a modern, professional HTML/CSS/JS UI.
+3. Use glassmorphism, vibrant colors, and smooth animations for the UI.
+4. All code must include docstrings and basic unit tests.
+5. The system should be scalable and production-ready.
+6. Preferred language: Python 3.12+
+7. UI Design: Sleek dark mode by default.

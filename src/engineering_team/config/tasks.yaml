@@ -1,0 +1,82 @@
+product_discovery_task:
+  description: >
+    Analyze the user requirements: {requirements}
+    Refine them into a detailed product specification document.
+    Identify core features, user personas, and technical constraints.
+  expected_output: >
+    A comprehensive product specification document in markdown.
+  agent: product_manager
+  output_file: output/product_spec.md
+
+design_task:
+  description: >
+    Take the product specification and prepare a detailed technical design for the engineer;
+    everything should be in 1 python module, but outline the classes and methods in the module.
+    Ensure the design supports a FastAPI backend.
+    IMPORTANT: Only output the design in markdown format.
+  expected_output: >
+    A detailed technical design document, identifying the classes and functions.
+  agent: engineering_lead
+  context:
+    - product_discovery_task
+  output_file: output/{module_name}_design.md
+
+code_task:
+  description: >
+    Write a FastAPI-based python module that implements the design, in order to achieve the requirements.
+    Include all necessary endpoints to support a frontend UI.
+  expected_output: >
+    A FastAPI python module that implements the design.
+    IMPORTANT: Output ONLY the raw Python code without any markdown formatting.
+  agent: backend_engineer
+  context:
+    - design_task
+  output_file: output/{module_name}
+
+frontend_task:
+  description: >
+    Create a professional, stunning UI in a single index.html file (including CSS and JS).
+    The UI should be modern, using glassmorphism and smooth animations.
+    It must interact with the FastAPI backend endpoints defined in {module_name}.
+  expected_output: >
+    A single HTML file with embedded professional CSS and JS.
+    IMPORTANT: Output ONLY the raw HTML/CSS/JS code without any markdown formatting.
+  agent: frontend_engineer
+  context:
+    - code_task
+  output_file: output/index.html
+
+test_task:
+  description: >
+    Write comprehensive unit tests for the FastAPI backend module {module_name}.
+  expected_output: >
+    A test_{module_name} module with unit tests.
+    IMPORTANT: Output ONLY the raw Python code.
+  agent: test_engineer
+  context:
+    - code_task
+  output_file: output/test_{module_name}
+
+qa_review_task:
+  description: >
+    Review the backend code, frontend UI, and unit tests.
+    Ensure everything is production-ready and matches the product spec.
+  expected_output: >
+    A QA review report highlighting many strengths and any potential improvements.
+  agent: qa_specialist
+  context:
+    - code_task
+    - frontend_task
+    - test_task
+  output_file: output/qa_report.md
+
+documentation_task:
+  description: >
+    Create a professional README.md for the project.
+    Include setup instructions, API documentation, and UI usage guide.
+  expected_output: >
+    A high-quality README.md file.
+  agent: documentation_agent
+  context:
+    - qa_review_task
+  output_file: output/PROJECT_README.md

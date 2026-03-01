@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineering Team Dashboard</title>
+    <!-- Modern Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #f43f5e;
+            --bg-dark: #0f172a;
+            --bg-mesh: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(99, 102, 241, 0.15) 0px, transparent 50%);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: var(--bg-mesh);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        main {
+            flex: 1;
+            padding: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero {
+            margin-bottom: 4rem;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .status-container {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .agent-status {
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+        }
+
+        .agent-status i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #475569;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .status-active .status-dot {
+            background: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results {
+            margin-top: 4rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        code {
+            background: #1e293b;
+            padding: 1rem;
+            border-radius: 8px;
+            display: block;
+            overflow-x: auto;
+            color: #6ee7b7;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">ANTIGRAVITY // ENGINE</div>
+        <div class="nav-links">
+            <span style="color: #94a3b8; font-size: 0.9rem; font-weight: 600;">v2.0 PRO EDITION</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Engineering Excellence</h1>
+            <p>Deploy a multi-agent AI squad to design, build, and document your next enterprise application.</p>
+        </section>
+
+        <section class="glass-card">
+            <form id="crew-form">
+                <div class="input-group">
+                    <label for="requirements">Project Requirements</label>
+                    <textarea id="requirements" name="requirements" rows="6"
+                        placeholder="Describe what you want to build... (e.g. A crypto trading platform, a medical diagnostic API...)"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="input-group">
+                        <label for="module_name">Module Name</label>
+                        <input type="text" id="module_name" name="module_name" value="engine.py">
+                    </div>
+                    <div class="input-group">
+                        <label for="class_name">Class Name</label>
+                        <input type="text" id="class_name" name="class_name" value="CoreEngine">
+                    </div>
+                </div>
+
+                <button type="submit" id="deploy-btn">LAUNCH AI SQUAD</button>
+            </form>
+        </section>
+
+        <div class="status-container">
+            <div class="agent-status" id="pm-status">
+                <span class="status-dot"></span>
+                <strong>Product Manager</strong>
+            </div>
+            <div class="agent-status" id="lead-status">
+                <span class="status-dot"></span>
+                <strong>Architect</strong>
+            </div>
+            <div class="agent-status" id="backend-status">
+                <span class="status-dot"></span>
+                <strong>Python Dev</strong>
+            </div>
+            <div class="agent-status" id="frontend-status">
+                <span class="status-dot"></span>
+                <strong>UI Designer</strong>
+            </div>
+            <div class="agent-status" id="qa-status">
+                <span class="status-dot"></span>
+                <strong>QA Lead</strong>
+            </div>
+        </div>
+
+        <section class="results" id="results-area">
+            <h3 style="margin-bottom: 1.5rem; font-family: 'Outfit';">MISSION OUTCOME</h3>
+            <div id="output-content"></div>
+        </section>
+    </main>
+
+    <script>
+        let pollInterval;
+
+        async function checkStatus() {
+            try {
+                const response = await fetch('/status');
+                const data = await response.json();
+
+                const results = document.getElementById('results-area');
+                const output = document.getElementById('output-content');
+                const statuses = ['pm-status', 'lead-status', 'backend-status', 'frontend-status', 'qa-status'];
+
+                if (data.current === 'working') {
+                    document.getElementById('deploy-btn').innerHTML = "SQUAD IN ACTION...";
+                } else if (data.current === 'completed') {
+                    clearInterval(pollInterval);
+                    results.classList.add('active');
+                    output.innerHTML = `<code>${data.result}</code>`;
+                    document.getElementById('deploy-btn').innerHTML = "MISSION SUCCESSFUL";
+                    document.getElementById('deploy-btn').disabled = false;
+                    statuses.forEach(id => document.getElementById(id).classList.remove('status-active'));
+                } else if (data.current.startsWith('error')) {
+                    clearInterval(pollInterval);
+                    alert("Mission failed: " + data.current);
+                    document.getElementById('deploy-btn').innerHTML = "RELAUNCH SQUAD";
+                    document.getElementById('deploy-btn').disabled = false;
+                    statuses.forEach(id => document.getElementById(id).classList.remove('status-active'));
+                }
+            } catch (err) {
+                console.error("Status check failed", err);
+            }
+        }
+
+        document.getElementById('crew-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('deploy-btn');
+            const results = document.getElementById('results-area');
+            const output = document.getElementById('output-content');
+
+            btn.innerHTML = "LAUNCHING SQUAD...";
+            btn.style.opacity = "0.7";
+            btn.disabled = true;
+
+            results.classList.remove('active');
+            output.innerHTML = "";
+
+            const statuses = ['pm-status', 'lead-status', 'backend-status', 'frontend-status', 'qa-status'];
+            statuses.forEach(id => document.getElementById(id).classList.add('status-active'));
+
+            const formData = new FormData(e.target);
+
+            try {
+                const response = await fetch('/run-crew', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                console.log(data.message);
+
+                pollInterval = setInterval(checkStatus, 2000);
+            } catch (err) {
+                alert("Launch failure: " + err.message);
+                btn.disabled = false;
+                btn.innerHTML = "LAUNCH AI SQUAD";
+            }
+        });
+    </script>
+</body>
+
+</html>

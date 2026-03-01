@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100%;
+            background: linear-gradient(135deg, #72edf2, #5151e5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 400px;
+            width: 90%;
+            padding: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            color: #fff;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            background: #5151e5;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #72edf2;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+    <title>Snake Game</title>
+</head>
+
+<body>
+    <div class="glass">
+        <h1>Snake Game</h1>
+        <button id="startGame">Start New Game</button>
+        <button id="moveUp">Move Up</button>
+        <button id="moveDown">Move Down</button>
+        <button id="moveLeft">Move Left</button>
+        <button id="moveRight">Move Right</button>
+    </div>
+
+    <script>
+        const apiBaseUrl = 'http://localhost:8000'; // Endpoint of the FastAPI Backend
+
+        document.getElementById('startGame').addEventListener('click', () => {
+            fetch(`${apiBaseUrl}/start`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: 'user123' })
+            })
+                .then(response => response.json())
+                .then(data => console.log('Game started:', data))
+                .catch(error => console.error('Error starting game:', error));
+        });
+
+        document.getElementById('moveUp').addEventListener('click', () => move('up'));
+        document.getElementById('moveDown').addEventListener('click', () => move('down'));
+        document.getElementById('moveLeft').addEventListener('click', () => move('left'));
+        document.getElementById('moveRight').addEventListener('click', () => move('right'));
+
+        function move(direction) {
+            fetch(`${apiBaseUrl}/move`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ direction })
+            })
+                .then(response => response.json())
+                .then(data => console.log(`Moved ${direction}:`, data))
+                .catch(error => console.error(`Error moving ${direction}:`, error));
+        }
+    </script>
+</body>
+
+</html>
+```

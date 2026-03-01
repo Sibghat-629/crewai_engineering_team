@@ -1,0 +1,7 @@
+crewai[tools]>=0.108.0,<1.0.0
+fastapi
+uvicorn
+jinja2
+python-multipart
+python-dotenv
+gradio>=5.22.0
